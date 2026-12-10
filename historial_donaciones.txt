@@ -1,0 +1,1 @@
+[modelo.Persona{id='01', nombre='Armando', tipoSangre='AB+'}Donante{ultimaDonacion=2026-12-10, hemoglobina=34.5}]
