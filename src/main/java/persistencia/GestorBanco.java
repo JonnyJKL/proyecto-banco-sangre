@@ -11,7 +11,7 @@ public class GestorBanco {
     // Una bolsa estándar para donación de sangre suele contener 450 ml
     public List<Donante> donantes = new ArrayList<>();
     public List<PersonalMedico> personalMedico = new ArrayList<>();
-    public Map<String, String> inventarioBolsas = new LinkedHashMap<>(); // use linked para que respetara el orden del archivo
+    public Map<String, String> inventarioBolsas = new LinkedHashMap<>(); // use linked para que respetara el orden de las lineas del archivo
 
     // Metodo que lee el archivo de inventario
     public void cargarInventario(){
@@ -43,7 +43,6 @@ public class GestorBanco {
 
     public void mostrarInventario(){
         // Uso una expresion lamda para dividir la llave y el valor al imprimir
-        //System.out.println("ITERANDO LOS ELEMENTOS POR SEPARADO");
         inventarioBolsas.forEach((key,value) -> {
             System.out.println("Tipo: " + key + " Bolsas disponibles: " + value);
         });
@@ -54,15 +53,14 @@ public class GestorBanco {
         donantes.add(donante);
     }
 
-    public void guardarDonacion(){
+    public void guardarHistorialDonacion(){
 
         try(FileWriter archivo1 = new FileWriter("historial_donaciones.txt", true);
             BufferedWriter escritor = new BufferedWriter(archivo1)){
 
             escritor.write(donantes.toString());
             escritor.newLine();
-            //escritor.newLine();
-            System.out.println("Se logro");
+            System.out.println("-Se guardo la donacion con exito");
 
         }catch(IOException e){
             System.out.println("ERROR NO SE ESCRIBIO EN EL ARCHIVO");
