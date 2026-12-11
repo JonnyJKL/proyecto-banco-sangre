@@ -9,9 +9,9 @@ import java.util.*;
 public class GestorBanco {
 
     // Una bolsa estándar para donación de sangre suele contener 450 ml
-    public List<Donante> donantes = new ArrayList<>();
-    public List<PersonalMedico> personalMedico = new ArrayList<>();
-    public Map<String, String> inventarioBolsas = new LinkedHashMap<>(); // use linked para que respetara el orden de las lineas del archivo
+    private List<Donante> donantes = new ArrayList<>();
+    private List<PersonalMedico> personalMedico = new ArrayList<>();
+    private Map<String, String> inventarioBolsas = new LinkedHashMap<>(); // use linked para que respetara el orden de las lineas del archivo
 
     // Metodo que lee el archivo de inventario
     public void cargarInventario(){
@@ -67,4 +67,28 @@ public class GestorBanco {
             System.out.println(e.getMessage());
         }
     }
+
+    public List<Donante> getDonantes() {
+        return donantes;
+    }
+
+    /*public void setDonantes(List<Donante> donantes) {
+        this.donantes = donantes;
+    }*/
+
+    public List<PersonalMedico> getPersonalMedico() {
+        return personalMedico;
+    }
+
+    /*public void setPersonalMedico(List<PersonalMedico> personalMedico) {
+        this.personalMedico = personalMedico;
+    }*/
+
+    public Map<String, String> getInventarioBolsas() {
+        return inventarioBolsas;
+    }
+
+    /*public void setInventarioBolsas(Map<String, String> inventarioBolsas) {
+        this.inventarioBolsas = inventarioBolsas;
+    }*/
 }

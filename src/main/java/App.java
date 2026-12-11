@@ -33,6 +33,7 @@ public class App {
                     ingresarDatos();
                     //gestorBanco.guardarDonante(don1);
                 } // llamar al gestor
+                case "4" -> mostrarListaDonantes(gestorBanco);
                 case "0" -> {
                     System.out.println("*Has salido del programa.*");
                     gestorBanco.guardarHistorialDonacion();
@@ -49,45 +50,49 @@ public class App {
         System.out.println("1. Mostrar inventario actual de bolsas de sangre");
         System.out.println("2. Registrar donacion");
         System.out.println("3. Asignar bolsas a receptor (Validando compatibilidad y stock)");
-        System.out.println("5. Lista de donantes y personal medico");
+        System.out.println("4. Lista de donantes y personal medico");
         System.out.println("0. Guardar y salir");
     }
 
     public static void ingresarDatos(){
 
         Scanner teclado = new Scanner(System.in);
-
+        GestorBanco gb = new GestorBanco();
+        //Donante donante;
         String id;
         String nombre;
-        String tipoSangre;
-        String ultimaDonacion;
+        LocalDate ultimaDonacion;
         double hemoglobina;
-
-        TipoSangre tipos;
         String tipoSangreIntroducida;
 
         System.out.print("Ingrese el id: ");
         id = teclado.nextLine();
         System.out.print("Ingrese el nombre: ");
         nombre = teclado.nextLine();
-
         // Si el tipo de sangre es correcto entonces continuamos
-        validarTipoSangreIntroducida(teclado);
+        tipoSangreIntroducida=validarTipoSangreIntroducida(teclado);
         System.out.println();
-        System.out.println("Ingrese la fecha de ultima donacion: ");
-        ultimaDonacion = teclado.nextLine();
-        System.out.println("Ingrese la hemoglobina: ");
+        System.out.print("Ingrese la fecha de ultima donacion (AAAA-MM-DD): ");
+        ultimaDonacion = LocalDate.parse(teclado.nextLine());
+
+        System.out.print("Ingrese la hemoglobina: ");
         hemoglobina = Double.parseDouble(teclado.nextLine());
+
+        gb.guardarDonante(new Donante(id,nombre,tipoSangreIntroducida,ultimaDonacion,hemoglobina));
+
+        // Prueba temporal para ver si se visualiza el donante que recien se agrego
+        for (Donante donante : gb.getDonantes()){
+            System.out.println(donante);
+        }
     }
 
-    public static void validarTipoSangreIntroducida (Scanner teclado){
+    public static String validarTipoSangreIntroducida (Scanner teclado){
         boolean bandera = false;
         String tipoSangreIntroducida;
-        
-        while (!bandera){
 
-            System.out.println("Ingresa tu tipo de sangre: ");
-            tipoSangreIntroducida=teclado.nextLine();
+        do {
+            System.out.print("Ingresa tu tipo de sangre: ");
+            tipoSangreIntroducida = teclado.nextLine();
 
             for (TipoSangre t : TipoSangre.values()){
                 if (t.getTipoSangre().equals(tipoSangreIntroducida)){
@@ -95,6 +100,15 @@ public class App {
                     bandera=true;
                 }
             }
+        }while (!bandera);
+
+        return tipoSangreIntroducida;
+    }
+
+    public static void mostrarListaDonantes (GestorBanco gb){
+
+        for (Donante donante : gb.getDonantes()){
+            System.out.println(donante);
         }
     }
 }
