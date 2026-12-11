@@ -1,4 +1,4 @@
-# Proyecto aun en proceso 😅
+# Proyecto aún en proceso 😅
 
 [Diagrama UML](diagramaUML_preliminar.pdf).
 

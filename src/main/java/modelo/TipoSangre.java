@@ -15,7 +15,7 @@ public enum TipoSangre {
     private final String tipoSangre;
 
     // Constructor del enum
-    private TipoSangre(String tipoSangre){
+    TipoSangre(String tipoSangre){
         this.tipoSangre = tipoSangre;
     }
 
