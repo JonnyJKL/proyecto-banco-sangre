@@ -8,7 +8,6 @@ public class App {
     public static void main(String[] args) {
 
         // Main Final con pruebas formales pendientes
-
         Scanner teclado = new Scanner(System.in);
         String opcion;
         boolean bandera = true;
@@ -30,7 +29,7 @@ public class App {
             switch (opcion){
                 case "1" -> gestorBanco.mostrarInventario();
                 case "2" -> {
-                    System.out.println("*REGISTRO DEL DONANTE*");
+                    System.out.println("*REGISTRO DE UN DONANTE*");
                     ingresarDatos();
                     //gestorBanco.guardarDonante(don1);
                 } // llamar al gestor
@@ -65,30 +64,16 @@ public class App {
         double hemoglobina;
 
         TipoSangre tipos;
-        
         String tipoSangreIntroducida;
-
-        //String comp = new String(tipoSangreIntroducida);
 
         System.out.print("Ingrese el id: ");
         id = teclado.nextLine();
         System.out.print("Ingrese el nombre: ");
         nombre = teclado.nextLine();
-        /*System.out.println("Ingrese el tipo de sangre: ");
-        tipoSangreIntroducida = teclado.nextLine();*/
 
-        //TipoSangre resultado = TipoSangre.valueOf(tipoSangreIntroducida);
-
-        //System.out.println(resultado.getTipoSangre());
-
+        // Si el tipo de sangre es correcto entonces continuamos
         validarTipoSangreIntroducida(teclado);
         System.out.println();
-
-
-        // Si el tipo de sangre coincide entonces se guarda en tipos
-        //tipos = TipoSangre.valueOf(tipoSangreIntroducida);
-
-
         System.out.println("Ingrese la fecha de ultima donacion: ");
         ultimaDonacion = teclado.nextLine();
         System.out.println("Ingrese la hemoglobina: ");
@@ -106,7 +91,7 @@ public class App {
 
             for (TipoSangre t : TipoSangre.values()){
                 if (t.getTipoSangre().equals(tipoSangreIntroducida)){
-                    System.out.println("** TIPO DE SANGRE VALIDO**");
+                    System.out.println("-El tipo de sangre es valido");
                     bandera=true;
                 }
             }
