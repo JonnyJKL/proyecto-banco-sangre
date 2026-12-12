@@ -13,7 +13,7 @@ public class AppPruebas {
         Scanner teclado = new Scanner(System.in);
         String opcion;
         boolean bandera = true;
-        GestorBanco gestorBanco = new GestorBanco();
+        GestorBanco gestorBanco = new GestorBanco("inventario.txt","historial_donaciones.txt");
         Donante don1 = new Donante("01","Armando", TipoSangre.AB_POSITIVO.getTipoSangre(), LocalDate.now(), 34.5);
 
         System.out.println();

@@ -11,7 +11,7 @@ public class App {
         Scanner teclado = new Scanner(System.in);
         String opcion;
         boolean bandera = true;
-        GestorBanco gestorBanco = new GestorBanco();
+        GestorBanco gestorBanco = new GestorBanco("inventario.txt","historial_donaciones.txt");
         // Prueba con objeto donante
         //Donante don1 = new Donante("01","Armando", TipoSangre.AB_POSITIVO.getTipoSangre(), LocalDate.now(), 13.5);
         //System.out.println();
@@ -57,7 +57,7 @@ public class App {
     public static void ingresarDatos(){
 
         Scanner teclado = new Scanner(System.in);
-        GestorBanco gb = new GestorBanco();
+        GestorBanco gb = new GestorBanco("inventario.txt","historial_donaciones.txt");
         //Donante donante;
         String id;
         String nombre;
@@ -91,7 +91,7 @@ public class App {
         String tipoSangreIntroducida;
 
         do {
-            System.out.print("Ingresa tu tipo de sangre: ");
+            System.out.print("Ingresa tu tipo de sangre (A+,A-): ");
             tipoSangreIntroducida = teclado.nextLine();
 
             for (TipoSangre t : TipoSangre.values()){

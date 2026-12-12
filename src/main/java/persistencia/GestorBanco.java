@@ -2,7 +2,6 @@ package persistencia;
 
 import modelo.Donante;
 import modelo.PersonalMedico;
-
 import java.io.*;
 import java.util.*;
 
@@ -13,6 +12,15 @@ public class GestorBanco {
     private List<PersonalMedico> personalMedico = new ArrayList<>();
     private Map<String, String> inventarioBolsas = new LinkedHashMap<>(); // use linked para que respetara el orden de las lineas del archivo
 
+    private String rutaInventario;
+    private String rutaHistorial;
+
+    public GestorBanco (String rutaInventario, String rutaHistorial){
+
+        this.rutaInventario = rutaInventario;
+        this.rutaHistorial = rutaHistorial;
+    }
+
     // Metodo que lee el archivo de inventario
     public void cargarInventario(){
 
@@ -20,7 +28,7 @@ public class GestorBanco {
         String cantidadBolsas;
         //Map<String, String> recuperado = new LinkedHashMap<>(); // Use linked para que respetar el orden del archivo
 
-        try(FileReader archivo2 = new FileReader("inventario.txt");
+        try(FileReader archivo2 = new FileReader(rutaInventario);
             BufferedReader lector = new BufferedReader(archivo2)){
 
             String linea;
@@ -55,7 +63,7 @@ public class GestorBanco {
 
     public void guardarHistorialDonacion(){
 
-        try(FileWriter archivo1 = new FileWriter("historial_donaciones.txt", true);
+        try(FileWriter archivo1 = new FileWriter(rutaHistorial, true);
             BufferedWriter escritor = new BufferedWriter(archivo1)){
 
             escritor.write(donantes.toString());
