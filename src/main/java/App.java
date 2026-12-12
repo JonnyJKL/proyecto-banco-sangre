@@ -50,15 +50,14 @@ public class App {
         System.out.println("1. Mostrar inventario actual de bolsas de sangre");
         System.out.println("2. Registrar donacion");
         System.out.println("3. Asignar bolsas a receptor (Validando compatibilidad y stock)");
-        System.out.println("4. Lista de donantes y personal medico");
+        System.out.println("4. Ver lista de donantes y personal medico");
+        System.out.println("5. Ver historial de donaciones");
         System.out.println("0. Guardar y salir");
     }
 
     public static void ingresarDatos(GestorBanco gestorBanco){
 
         Scanner teclado = new Scanner(System.in);
-        //GestorBanco gb = new GestorBanco("inventario.txt","historial_donaciones.txt");
-        //Donante donante;
         String id;
         String nombre;
         LocalDate ultimaDonacion;
@@ -79,11 +78,6 @@ public class App {
         hemoglobina = Double.parseDouble(teclado.nextLine());
 
         gestorBanco.agregarDonante(new Donante(id,nombre,tipoSangreIntroducida,ultimaDonacion,hemoglobina));
-
-        // Prueba temporal para ver si se visualiza el donante que recien se agrego
-        for (Donante donante : gestorBanco.getDonantes()){
-            System.out.println(donante);
-        }
     }
 
     public static String validarTipoSangreIntroducida (Scanner teclado){

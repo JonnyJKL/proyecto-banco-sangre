@@ -26,7 +26,6 @@ public class GestorBanco {
 
         String tipoSangre;
         String cantidadBolsas;
-        //Map<String, String> recuperado = new LinkedHashMap<>(); // Use linked para que respetar el orden del archivo
 
         try(FileReader archivo2 = new FileReader(rutaInventario);
             BufferedReader lector = new BufferedReader(archivo2)){

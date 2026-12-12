@@ -1,1 +1,2 @@
 
+[modelo.Persona{id='01', nombre='Juan', tipoSangre='A-'}Donante{ultimaDonacion=2024-02-11, hemoglobina=13.4}, modelo.Persona{id='02', nombre='Kevin', tipoSangre='B+'}Donante{ultimaDonacion=2012-03-02, hemoglobina=12.7}]
