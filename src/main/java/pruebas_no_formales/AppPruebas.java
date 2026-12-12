@@ -29,7 +29,10 @@ public class AppPruebas {
             opcion = teclado.nextLine();
 
             switch (opcion){
-                case "1" -> gestorBanco.mostrarInventario();
+                case "1" -> {
+                    gestorBanco.inicializarInventarioVacio();
+                    gestorBanco.mostrarInventario();
+                }
                 case "2" -> {
                     gestorBanco.agregarDonante(don1);
 

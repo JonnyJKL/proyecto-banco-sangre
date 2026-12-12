@@ -2,6 +2,8 @@ package persistencia;
 
 import modelo.Donante;
 import modelo.PersonalMedico;
+import modelo.TipoSangre;
+
 import java.io.*;
 import java.util.*;
 
@@ -21,7 +23,34 @@ public class GestorBanco {
         this.rutaHistorial = rutaHistorial;
     }
 
-    // Metodo que lee el archivo de inventario
+    // Metodo que inicializa el inventario con los tipos de sangre y su disponibilidad en ceros cuando no hay archivo
+    public void inicializarInventarioVacio(){
+
+        for (TipoSangre tipos : TipoSangre.values()){
+            inventarioBolsas.put(tipos.getTipoSangre(),"0");
+        }
+    }
+
+    // Metodo que guarda el inventario en el archivo
+    public void guardarInventario(){
+
+        try(FileWriter archivo2 = new FileWriter(rutaInventario, true);
+            BufferedWriter escritor = new BufferedWriter(archivo2)){
+
+            // Guardo cada tipo de sangre seguido de una coma, despues el valor que le corresponde a la llave en el map
+            for (TipoSangre tipos : TipoSangre.values()){
+                escritor.write(tipos.getTipoSangre() + "," + inventarioBolsas.get(tipos.getTipoSangre()));
+                escritor.newLine();
+            }
+
+            System.out.println("-Se guardo la informacion en el inventario con exito.");
+
+        }catch(IOException e){
+            System.out.println("ERROR NO SE ESCRIBIO EL INVENTARIO EN EL ARCHIVO");
+        }
+    }
+
+    // Metodo que carga el archivo con el inventario de bolsas de sangre
     public void cargarInventario(){
 
         String tipoSangre;
@@ -43,12 +72,20 @@ public class GestorBanco {
             System.out.println("\n*Inventario cargado exitosamente*");
 
         }catch(IOException e){
-            System.out.println("ERROR AL LEER EL INVENTARIO");
-            System.out.println(e.getMessage());
+
+            System.out.println();
+            System.out.println("ERROR AL LEER: " + e.getMessage()); // Muestra a detalle el error si no lee el archivo
+            System.out.println();
+            System.out.println("-Creando archivo inventario vacio...");
+            inicializarInventarioVacio();
+            guardarInventario();
+            cargarInventario(); // LLamo al mismo metodo para que cargue el archivo recien guardado
         }
     }
 
     public void mostrarInventario(){
+        System.out.println();
+        System.out.println("*Lista actual del inventario: ");
         // Uso una expresion lamda para dividir la llave y el valor al imprimir
         inventarioBolsas.forEach((key,value) -> {
             System.out.println("Tipo: " + key + " Bolsas disponibles: " + value);

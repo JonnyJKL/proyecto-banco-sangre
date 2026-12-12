@@ -19,11 +19,12 @@ public class App {
 
         while (bandera){
 
+            System.out.println();
             System.out.println("*** BIENVENIDO AL BANCO DE SANGRE VitalFlow ***");
             gestorBanco.cargarInventario();
             mostrarMenu();
             System.out.println();
-            System.out.println("Elija una opcion: ");
+            System.out.print("Elija una opcion: ");
             opcion = teclado.nextLine();
 
             switch (opcion){
@@ -36,7 +37,7 @@ public class App {
                 case "4" -> mostrarListaDonantes(gestorBanco);
                 case "0" -> {
                     System.out.println("*Has salido del programa.*");
-                    gestorBanco.guardarHistorialDonacion();
+                    //gestorBanco.guardarHistorialDonacion();
                     bandera = false;
                 }
                 default -> System.out.println("Opcion no valida, intente nuevamente");
