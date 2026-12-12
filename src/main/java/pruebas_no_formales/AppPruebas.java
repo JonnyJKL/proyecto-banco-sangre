@@ -31,7 +31,7 @@ public class AppPruebas {
             switch (opcion){
                 case "1" -> gestorBanco.mostrarInventario();
                 case "2" -> {
-                    gestorBanco.guardarDonante(don1);
+                    gestorBanco.agregarDonante(don1);
 
                 } // llamar al gestor
                 case "0" -> {

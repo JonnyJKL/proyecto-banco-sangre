@@ -30,7 +30,7 @@ public class App {
                 case "1" -> gestorBanco.mostrarInventario();
                 case "2" -> {
                     System.out.println("*REGISTRO DE UN DONANTE*");
-                    ingresarDatos();
+                    ingresarDatos(gestorBanco);
                     //gestorBanco.guardarDonante(don1);
                 } // llamar al gestor
                 case "4" -> mostrarListaDonantes(gestorBanco);
@@ -54,10 +54,10 @@ public class App {
         System.out.println("0. Guardar y salir");
     }
 
-    public static void ingresarDatos(){
+    public static void ingresarDatos(GestorBanco gestorBanco){
 
         Scanner teclado = new Scanner(System.in);
-        GestorBanco gb = new GestorBanco("inventario.txt","historial_donaciones.txt");
+        //GestorBanco gb = new GestorBanco("inventario.txt","historial_donaciones.txt");
         //Donante donante;
         String id;
         String nombre;
@@ -78,10 +78,10 @@ public class App {
         System.out.print("Ingrese la hemoglobina: ");
         hemoglobina = Double.parseDouble(teclado.nextLine());
 
-        gb.guardarDonante(new Donante(id,nombre,tipoSangreIntroducida,ultimaDonacion,hemoglobina));
+        gestorBanco.agregarDonante(new Donante(id,nombre,tipoSangreIntroducida,ultimaDonacion,hemoglobina));
 
         // Prueba temporal para ver si se visualiza el donante que recien se agrego
-        for (Donante donante : gb.getDonantes()){
+        for (Donante donante : gestorBanco.getDonantes()){
             System.out.println(donante);
         }
     }

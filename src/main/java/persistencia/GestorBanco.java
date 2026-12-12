@@ -57,7 +57,7 @@ public class GestorBanco {
         System.out.println();
     }
 
-    public void guardarDonante(Donante donante){
+    public void agregarDonante(Donante donante){
         donantes.add(donante);
     }
 
