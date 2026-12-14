@@ -1,3 +1,4 @@
+import jdk.swing.interop.SwingInterOpUtils;
 import modelo.Donante;
 import modelo.PersonalMedico;
 import modelo.TipoSangre;
@@ -68,7 +69,9 @@ public class App {
 
     public static void ingresarDatos(GestorBanco gestorBanco){
 
+        System.out.println();
         System.out.println("*REGISTRO DE UN DONANTE*");
+        System.out.println("AVISO: Por defecto cada donante dona 450ml equivalente a una bolsa de sangre.");
 
         Scanner teclado = new Scanner(System.in);
         String id;
@@ -77,7 +80,7 @@ public class App {
         double hemoglobina;
         String tipoSangreIntroducida;
 
-        System.out.print("Ingrese el id: ");
+        System.out.print("Ingrese el id (Ejemplo D-1): ");
         id = teclado.nextLine();
         System.out.print("Ingrese el nombre: ");
         nombre = teclado.nextLine();
@@ -90,7 +93,12 @@ public class App {
         System.out.print("Ingrese la hemoglobina: ");
         hemoglobina = Double.parseDouble(teclado.nextLine());
 
+        System.out.print("Ingrese el id de medico responsable (Ejemplo PM-1): ");
+        String medicoR = teclado.nextLine();
+
         gestorBanco.agregarDonante(new Donante(id,nombre,tipoSangreIntroducida,ultimaDonacion,hemoglobina));
+        // Prueba de guardado
+        gestorBanco.guardarAnexoHistorialDonacion(LocalDate.now(),id,tipoSangreIntroducida, gestorBanco.ESTANDAR_DE_ML_POR_BOLSA, medicoR);
     }
 
     public static String validarTipoSangreIntroducida (Scanner teclado){

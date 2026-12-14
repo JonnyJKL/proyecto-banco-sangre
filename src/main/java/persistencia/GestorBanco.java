@@ -4,11 +4,15 @@ import modelo.Donante;
 import modelo.PersonalMedico;
 import modelo.TipoSangre;
 import java.io.*;
+import java.time.LocalDate;
 import java.util.*;
 
 public class GestorBanco {
 
     // Una bolsa estándar para donación de sangre suele contener 450 ml
+    public final double ESTANDAR_DE_ML_POR_BOLSA = 450;
+
+    // Colecciones para administrar donantes, peronal medico e inventario
     private List<Donante> donantes = new ArrayList<>();
     private List<PersonalMedico> personalMedico = new ArrayList<>();
     private Map<String, String> inventarioBolsas = new LinkedHashMap<>(); // use linked para que respetara el orden de las lineas del archivo
@@ -100,12 +104,14 @@ public class GestorBanco {
         personalMedico.add(personalMe);
     }
 
-    public void guardarHistorialDonacion(){
+    public void guardarAnexoHistorialDonacion(LocalDate fecha, String id, String tipo, double volumenML, String medicoResponsable){
+
+        String linea = String.format("%s | %s | %s | %.2f | %s", fecha,id,tipo,volumenML,medicoResponsable);
 
         try(FileWriter archivo1 = new FileWriter(rutaHistorial, true);
             BufferedWriter escritor = new BufferedWriter(archivo1)){
 
-            escritor.write(donantes.toString());
+            escritor.write(linea);
             escritor.newLine();
             System.out.println("-Se guardo la donacion con exito");
 

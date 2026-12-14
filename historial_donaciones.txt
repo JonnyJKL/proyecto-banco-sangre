@@ -1,2 +1,2 @@
-
-[modelo.Persona{id='01', nombre='Juan', tipoSangre='A-'}Donante{ultimaDonacion=2024-02-11, hemoglobina=13.4}, modelo.Persona{id='02', nombre='Kevin', tipoSangre='B+'}Donante{ultimaDonacion=2012-03-02, hemoglobina=12.7}]
+2026-12-14 | D-2 | O+ | 450.00 | PM-2
+2026-12-14 | D-6 | AB- | 450.00 | PM-3

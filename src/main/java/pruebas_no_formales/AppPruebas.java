@@ -39,7 +39,7 @@ public class AppPruebas {
                 } // llamar al gestor
                 case "0" -> {
                     System.out.println("*Has salido del programa.*");
-                    gestorBanco.guardarHistorialDonacion();
+                    //gestorBanco.guardarHistorialDonacion();
                     bandera = false;
                 }
                 default -> System.out.println("Opcion no valida, intente nuevamente");
