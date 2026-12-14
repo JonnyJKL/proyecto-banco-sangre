@@ -30,11 +30,7 @@ public class App {
 
             switch (opcion){
                 case "1" -> gestorBanco.mostrarInventario();
-                case "2" -> {
-                    System.out.println("*REGISTRO DE UN DONANTE*");
-                    ingresarDatos(gestorBanco);
-                    //gestorBanco.guardarDonante(don1);
-                } // llamar al gestor
+                case "2" -> ingresarDatos(gestorBanco);
                 case "4" -> mostrarListaDonantes(gestorBanco);
                 case "5" -> mostrarListaMedicos(gestorBanco);
                 case "0" -> {
@@ -71,6 +67,8 @@ public class App {
     }
 
     public static void ingresarDatos(GestorBanco gestorBanco){
+
+        System.out.println("*REGISTRO DE UN DONANTE*");
 
         Scanner teclado = new Scanner(System.in);
         String id;
