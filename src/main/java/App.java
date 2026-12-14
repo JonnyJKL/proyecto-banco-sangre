@@ -1,4 +1,5 @@
 import modelo.Donante;
+import modelo.PersonalMedico;
 import modelo.TipoSangre;
 import persistencia.GestorBanco;
 import java.time.LocalDate;
@@ -21,7 +22,7 @@ public class App {
 
             System.out.println();
             System.out.println("*** BIENVENIDO AL BANCO DE SANGRE VitalFlow ***");
-            gestorBanco.cargarInventario();
+            cargarDatosIniciales(gestorBanco);
             mostrarMenu();
             System.out.println();
             System.out.print("Elija una opcion: ");
@@ -35,6 +36,11 @@ public class App {
                     //gestorBanco.guardarDonante(don1);
                 } // llamar al gestor
                 case "4" -> mostrarListaDonantes(gestorBanco);
+                case "5" -> {
+                    for (PersonalMedico pm : gestorBanco.getPersonalMedico()){
+                        System.out.println(pm);
+                    }
+                }
                 case "0" -> {
                     System.out.println("*Has salido del programa.*");
                     //gestorBanco.guardarHistorialDonacion();
@@ -51,9 +57,21 @@ public class App {
         System.out.println("1. Mostrar inventario actual de bolsas de sangre");
         System.out.println("2. Registrar donacion");
         System.out.println("3. Asignar bolsas a receptor (Validando compatibilidad y stock)");
-        System.out.println("4. Ver lista de donantes y personal medico");
-        System.out.println("5. Ver historial de donaciones");
+        System.out.println("4. Ver lista de donantes");
+        System.out.println("5. Ver lista de personal medico");
+        System.out.println("6. Ver historial de donaciones");
         System.out.println("0. Guardar y salir");
+    }
+
+    public static void cargarDatosIniciales(GestorBanco gestorBanco){
+
+        // Carga el inventario del archivo txt
+        gestorBanco.cargarInventario();
+
+        // Personal medico
+        gestorBanco.agregarPersonalMedico(new PersonalMedico("PM-1", "Alonso Hernandez", TipoSangre.B_POSITIVO.getTipoSangre(), "88673441", "Medico general"));
+        gestorBanco.agregarPersonalMedico(new PersonalMedico("PM-2", "Esteban Macias", TipoSangre.O_POSITIVO.getTipoSangre(), "23283931", "Medico general"));
+        gestorBanco.agregarPersonalMedico(new PersonalMedico("PM-3", "Rodrigo Luna", TipoSangre.O_NEGATIVO.getTipoSangre(), "47193726", "Medico general"));
     }
 
     public static void ingresarDatos(GestorBanco gestorBanco){

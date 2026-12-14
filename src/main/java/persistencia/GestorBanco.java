@@ -3,7 +3,6 @@ package persistencia;
 import modelo.Donante;
 import modelo.PersonalMedico;
 import modelo.TipoSangre;
-
 import java.io.*;
 import java.util.*;
 
@@ -95,6 +94,10 @@ public class GestorBanco {
 
     public void agregarDonante(Donante donante){
         donantes.add(donante);
+    }
+
+    public void agregarPersonalMedico(PersonalMedico personalMe){
+        personalMedico.add(personalMe);
     }
 
     public void guardarHistorialDonacion(){
