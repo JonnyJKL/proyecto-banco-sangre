@@ -12,7 +12,7 @@ public class GestorBanco {
     // Una bolsa estándar para donación de sangre suele contener 450 ml
     public final double ESTANDAR_DE_ML_POR_BOLSA = 450;
 
-    // Colecciones para administrar donantes, peronal medico e inventario
+    // Colecciones para administrar donantes, personal medico e inventario.
     private List<Donante> donantes = new ArrayList<>();
     private List<PersonalMedico> personalMedico = new ArrayList<>();
     private Map<String, String> inventarioBolsas = new LinkedHashMap<>(); // use linked para que respetara el orden de las lineas del archivo
@@ -137,9 +137,9 @@ public class GestorBanco {
         this.personalMedico = personalMedico;
     }*/
 
-    public Map<String, String> getInventarioBolsas() {
+    /*public Map<String, String> getInventarioBolsas() {
         return inventarioBolsas;
-    }
+    }*/
 
     /*public void setInventarioBolsas(Map<String, String> inventarioBolsas) {
         this.inventarioBolsas = inventarioBolsas;

@@ -1,4 +1,3 @@
-import jdk.swing.interop.SwingInterOpUtils;
 import modelo.Donante;
 import modelo.PersonalMedico;
 import modelo.TipoSangre;
