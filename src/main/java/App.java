@@ -36,11 +36,7 @@ public class App {
                     //gestorBanco.guardarDonante(don1);
                 } // llamar al gestor
                 case "4" -> mostrarListaDonantes(gestorBanco);
-                case "5" -> {
-                    for (PersonalMedico pm : gestorBanco.getPersonalMedico()){
-                        System.out.println(pm);
-                    }
-                }
+                case "5" -> mostrarListaMedicos(gestorBanco);
                 case "0" -> {
                     System.out.println("*Has salido del programa.*");
                     //gestorBanco.guardarHistorialDonacion();
@@ -68,10 +64,10 @@ public class App {
         // Carga el inventario del archivo txt
         gestorBanco.cargarInventario();
 
-        // Personal medico
-        gestorBanco.agregarPersonalMedico(new PersonalMedico("PM-1", "Alonso Hernandez", TipoSangre.B_POSITIVO.getTipoSangre(), "88673441", "Medico general"));
-        gestorBanco.agregarPersonalMedico(new PersonalMedico("PM-2", "Esteban Macias", TipoSangre.O_POSITIVO.getTipoSangre(), "23283931", "Medico general"));
-        gestorBanco.agregarPersonalMedico(new PersonalMedico("PM-3", "Rodrigo Luna", TipoSangre.O_NEGATIVO.getTipoSangre(), "47193726", "Medico general"));
+        // Personal medico predefinido
+        gestorBanco.agregarPersonalMedico(new PersonalMedico("PM-1", "Alonso Hernandez", TipoSangre.B_POSITIVO.getTipoSangre(), "88673441", "Hematologo"));
+        gestorBanco.agregarPersonalMedico(new PersonalMedico("PM-2", "Esteban Macias", TipoSangre.O_POSITIVO.getTipoSangre(), "23283931", "Hematologo"));
+        gestorBanco.agregarPersonalMedico(new PersonalMedico("PM-3", "Rodrigo Luna", TipoSangre.O_NEGATIVO.getTipoSangre(), "47193726", "Hematologo"));
     }
 
     public static void ingresarDatos(GestorBanco gestorBanco){
@@ -122,6 +118,13 @@ public class App {
 
         for (Donante donante : gb.getDonantes()){
             System.out.println(donante);
+        }
+    }
+
+    public static void mostrarListaMedicos(GestorBanco gb){
+
+        for (PersonalMedico pm : gb.getPersonalMedico()){
+            System.out.println(pm);
         }
     }
 }
