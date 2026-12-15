@@ -45,13 +45,13 @@ public class Donante extends Persona implements Donable {
         if (!esAptoParaDonar()){
 
             if (hemoglobina < 12.5 || hemoglobina > 18.5){
-                causa = "Su hemoglobina es: " + hemoglobina + "g/dL " + "y esta fuera de rango requerido (12.5 g/dL a 18.5 g/dL)";
+                causa = "su hemoglobina es: " + hemoglobina + "g/dL " + "y esta fuera de rango requerido (12.5 g/dL a 18.5 g/dL)";
             }else{
                 long diasTranscurridos = ChronoUnit.DAYS.between(ultimaDonacion, LocalDate.now());
                 causa = "Han pasado: " + diasTranscurridos + " dias desde la ultima donacion (se requieren mas de 90 dias)";
             }
 
-            throw new DonanteNoAptoException("Donante: " + getNombre() + " con id (" + getId() + ") no es apto por que " + causa);
+            throw new DonanteNoAptoException("-Donante: " + getNombre() + " con id (" + getId() + ") NO ES APTO PARA DONAR " + causa);
         }
 
         this.ultimaDonacion = LocalDate.now();
@@ -68,14 +68,15 @@ public class Donante extends Persona implements Donable {
         }
 
         long diasTranscurridos = ChronoUnit.DAYS.between(ultimaDonacion, LocalDate.now());
-        System.out.println("Dias transcurridos: " + diasTranscurridos);
+        System.out.println();
+        System.out.println("-Dias transcurridos desde la ultima donacion: " + diasTranscurridos);
 
         // Si su hemoglobina está entre 12.5 y 18.5 g/dL es apto
         // Si su su última donación fue hace más de 90 días es apto
         if (hemoglobina >= 12.5 && hemoglobina <= 18.5 && diasTranscurridos > diasEspera){
             System.out.println();
-            System.out.println("-Su hemoglobina esta dentro del rango permitido, es apto");
-            System.out.println("-El intervalo de dias de espera es mayor a 90 dias, es apto");
+            System.out.println("-Su hemoglobina esta dentro del rango permitido, ES APTO PARA DONAR");
+            System.out.println("-El intervalo de dias de espera es mayor a 90 dias, ES APTO PARA DONAR");
             System.out.println();
             return true;
         }

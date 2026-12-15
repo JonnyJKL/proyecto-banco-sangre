@@ -1,3 +1,4 @@
+import excepciones.DonanteNoAptoException;
 import modelo.Donante;
 import modelo.PersonalMedico;
 import modelo.TipoSangre;
@@ -65,7 +66,7 @@ public class App {
 
         System.out.println();
         System.out.println("*REGISTRO DE UN DONANTE*");
-        System.out.println("AVISO: Por defecto cada donante dona 450ml equivalente a una bolsa de sangre.");
+        System.out.println("AVISO: Por defecto cada donante puede donar 450ml equivalente a una bolsa de sangre.");
 
         Scanner teclado = new Scanner(System.in);
         String id;
@@ -78,11 +79,13 @@ public class App {
         id = teclado.nextLine();
         System.out.print("Ingrese el nombre: ");
         nombre = teclado.nextLine();
-        // Si el tipo de sangre es correcto entonces continuamos
+        // Evaluo si el tipo de snagreg existe
         tipoSangreIntroducida=validarTipoSangreIntroducida(teclado);
         System.out.println();
         System.out.print("Ingrese la fecha de ultima donacion (AAAA-MM-DD): ");
         ultimaDonacion = LocalDate.parse(teclado.nextLine());
+
+        //ultimaDonacion.
 
         System.out.print("Ingrese la hemoglobina: ");
         hemoglobina = Double.parseDouble(teclado.nextLine());
@@ -90,9 +93,17 @@ public class App {
         System.out.print("Ingrese el id de medico responsable (Ejemplo PM-1): ");
         String medicoR = teclado.nextLine();
 
-        gestorBanco.agregarDonante(new Donante(id,nombre,tipoSangreIntroducida,ultimaDonacion,hemoglobina));
+        Donante donanteARegistrar = new Donante(id,nombre,tipoSangreIntroducida,ultimaDonacion,hemoglobina);
+
+        try {
+            donanteARegistrar.registrarDonacion(gestorBanco.ESTANDAR_DE_ML_POR_BOLSA);
+        }catch(DonanteNoAptoException e){
+            System.out.println(e.getMessage());
+        }
+
+        //gestorBanco.agregarDonante(new Donante(id,nombre,tipoSangreIntroducida,ultimaDonacion,hemoglobina));
         // Prueba de guardado
-        gestorBanco.guardarAnexoHistorialDonacion(LocalDate.now(),id,tipoSangreIntroducida, gestorBanco.ESTANDAR_DE_ML_POR_BOLSA, medicoR);
+        //gestorBanco.guardarAnexoHistorialDonacion(LocalDate.now(),id,tipoSangreIntroducida, gestorBanco.ESTANDAR_DE_ML_POR_BOLSA, medicoR);
     }
 
     public static String validarTipoSangreIntroducida (Scanner teclado){
