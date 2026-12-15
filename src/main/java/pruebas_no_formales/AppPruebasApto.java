@@ -10,8 +10,8 @@ public class AppPruebasApto {
     public static void main(String[] args) {
 
         LocalDate fecha = LocalDate.now();
-        LocalDate fecha2 = LocalDate.of(2026,11,12); // int año, int mes, int dia
-        Donante don1 = new Donante("45","Raul", "A+", fecha2, 10.5);
+        LocalDate fecha2 = LocalDate.of(2025,11,12); // int año, int mes, int dia
+        Donante don1 = new Donante("45","Raul", "A+", fecha2, 13.5);
 
         System.out.println("Fecha local ahora: " + fecha);
         System.out.println("Fecha personalizada: " + fecha2);

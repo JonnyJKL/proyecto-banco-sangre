@@ -2,7 +2,6 @@ package modelo;
 
 public abstract class Persona {
 
-    // Clase abstracta modelo.Persona
     private String id;
     private String nombre;
     private String tipoSangre;

@@ -13,10 +13,6 @@ public class App {
         String opcion;
         boolean bandera = true;
         GestorBanco gestorBanco = new GestorBanco("inventario.txt","historial_donaciones.txt");
-        // Prueba con objeto donante
-        //Donante don1 = new Donante("01","Armando", TipoSangre.AB_POSITIVO.getTipoSangre(), LocalDate.now(), 13.5);
-        //System.out.println();
-        //System.out.println(don1);
 
         while (bandera){
 
@@ -44,7 +40,6 @@ public class App {
     }
 
     private static void mostrarMenu(){
-
         System.out.println();
         System.out.println("1. Mostrar inventario actual de bolsas de sangre");
         System.out.println("2. Registrar donacion");
@@ -60,7 +55,7 @@ public class App {
         // Carga el inventario del archivo txt
         gestorBanco.cargarInventario();
 
-        // Personal medico predefinido
+        // Personal medico predefinido al iniciar el programa
         gestorBanco.agregarPersonalMedico(new PersonalMedico("PM-1", "Alonso Hernandez", TipoSangre.B_POSITIVO.getTipoSangre(), "88673441", "Hematologo"));
         gestorBanco.agregarPersonalMedico(new PersonalMedico("PM-2", "Esteban Macias", TipoSangre.O_POSITIVO.getTipoSangre(), "23283931", "Hematologo"));
         gestorBanco.agregarPersonalMedico(new PersonalMedico("PM-3", "Rodrigo Luna", TipoSangre.O_NEGATIVO.getTipoSangre(), "47193726", "Hematologo"));

@@ -57,12 +57,9 @@ public class Donante extends Persona implements Donable {
         this.ultimaDonacion = LocalDate.now();
     }
 
+    // DE MOMENTO ESTA TERMINADO ESTE METODO, TENGO PENDIENTE OPTIMIZAR SI ES NECESARIO
     @Override
     public boolean esAptoParaDonar() {
-
-        // Su hemoglobina está entre 12.5 y 18.5 g/dL es apto
-        // Si su su última donación fue hace más de 90 días es apto
-        // DE MOMENTO ESTA TERMINADO ESTE METODO, TENGO PENDIENTE OPTIMIZAR SI ES NECESARIO
 
         int diasEspera = 90;
 
@@ -71,9 +68,10 @@ public class Donante extends Persona implements Donable {
         }
 
         long diasTranscurridos = ChronoUnit.DAYS.between(ultimaDonacion, LocalDate.now());
-
         System.out.println("Dias transcurridos: " + diasTranscurridos);
 
+        // Si su hemoglobina está entre 12.5 y 18.5 g/dL es apto
+        // Si su su última donación fue hace más de 90 días es apto
         if (hemoglobina >= 12.5 && hemoglobina <= 18.5 && diasTranscurridos > diasEspera){
             System.out.println();
             System.out.println("-Su hemoglobina esta dentro del rango permitido, es apto");
