@@ -5,7 +5,6 @@ import modelo.TipoSangre;
 import persistencia.GestorBanco;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
-import java.util.Objects;
 import java.util.Scanner;
 
 public class App {
@@ -85,9 +84,7 @@ public class App {
         tipoSangreIntroducida=validarTipoSangreIntroducida(teclado);
         System.out.println();
 
-        // Si la fecha introducida no es valida no se rompe
-        /*System.out.print("Es su primera donacion? S/N: ");
-        String primeraDonacion = teclado.nextLine();*/
+        // Si la fecha introducida no es valida no se rompe y continua hasta que lo sea
         boolean bandera;
         do {
             bandera = true;
@@ -97,8 +94,7 @@ public class App {
                 String fechaUltimaDonacion = teclado.nextLine();
 
                 if (fechaUltimaDonacion.equals("N")){
-                    ultimaDonacion = LocalDate.now();
-                    //System.out.println("-Fecha configurada al dia de hoy");
+                    ultimaDonacion = LocalDate.now(); // Tomo la fecha actual anteriormente no ha donado
                 }else{
                     ultimaDonacion = LocalDate.parse(fechaUltimaDonacion);
                 }
@@ -108,8 +104,6 @@ public class App {
                 bandera = false;
             }
         }while (!bandera);
-
-
 
         System.out.print("Ingrese la hemoglobina: ");
         hemoglobina = Double.parseDouble(teclado.nextLine());
@@ -139,12 +133,13 @@ public class App {
             System.out.print("Ingresa tu tipo de sangre (A+,A-): ");
             tipoSangreIntroducida = teclado.nextLine();
 
-            for (TipoSangre t : TipoSangre.values()){
-                if (t.getTipoSangre().equals(tipoSangreIntroducida)){
-                    System.out.println("-El tipo de sangre es valido");
+            for (TipoSangre tipo : TipoSangre.values()){
+                if (tipo.getTipoSangre().equals(tipoSangreIntroducida)){
+                    System.out.println("-Su tipo de sangre es valido");
                     bandera=true;
                 }
             }
+
         }while (!bandera);
 
         return tipoSangreIntroducida;
