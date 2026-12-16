@@ -4,6 +4,8 @@ import modelo.PersonalMedico;
 import modelo.TipoSangre;
 import persistencia.GestorBanco;
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import java.util.Objects;
 import java.util.Scanner;
 
 public class App {
@@ -71,7 +73,7 @@ public class App {
         Scanner teclado = new Scanner(System.in);
         String id;
         String nombre;
-        LocalDate ultimaDonacion;
+        LocalDate ultimaDonacion = null;
         double hemoglobina;
         String tipoSangreIntroducida;
 
@@ -82,10 +84,32 @@ public class App {
         // Evaluo si el tipo de snagreg existe
         tipoSangreIntroducida=validarTipoSangreIntroducida(teclado);
         System.out.println();
-        System.out.print("Ingrese la fecha de ultima donacion (AAAA-MM-DD): ");
-        ultimaDonacion = LocalDate.parse(teclado.nextLine());
 
-        //ultimaDonacion.
+        // Si la fecha introducida no es valida no se rompe
+        /*System.out.print("Es su primera donacion? S/N: ");
+        String primeraDonacion = teclado.nextLine();*/
+        boolean bandera;
+        do {
+            bandera = true;
+            try {
+                System.out.println("AVISO: Si usted nunca a donado ingrese N");
+                System.out.print("Ingrese la fecha de ultima donacion (AAAA-MM-DD): ");
+                String fechaUltimaDonacion = teclado.nextLine();
+
+                if (fechaUltimaDonacion.equals("N")){
+                    ultimaDonacion = LocalDate.now();
+                    //System.out.println("-Fecha configurada al dia de hoy");
+                }else{
+                    ultimaDonacion = LocalDate.parse(fechaUltimaDonacion);
+                }
+
+            }catch (DateTimeParseException e){
+                System.out.println("-Fecha introducida no valida, intente nuevamente");
+                bandera = false;
+            }
+        }while (!bandera);
+
+
 
         System.out.print("Ingrese la hemoglobina: ");
         hemoglobina = Double.parseDouble(teclado.nextLine());
@@ -95,6 +119,7 @@ public class App {
 
         Donante donanteARegistrar = new Donante(id,nombre,tipoSangreIntroducida,ultimaDonacion,hemoglobina);
 
+        // Intento hacer el registro y si falla se recupera
         try {
             donanteARegistrar.registrarDonacion(gestorBanco.ESTANDAR_DE_ML_POR_BOLSA);
         }catch(DonanteNoAptoException e){
