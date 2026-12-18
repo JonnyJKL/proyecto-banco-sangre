@@ -12,9 +12,9 @@ public class App { // Probando
 
         // Main Final con pruebas formales pendientes
         Scanner teclado = new Scanner(System.in);
+        GestorBanco gestorBanco = new GestorBanco("inventario.txt","historial_donaciones.txt");
         String opcion;
         boolean bandera = true;
-        GestorBanco gestorBanco = new GestorBanco("inventario.txt","historial_donaciones.txt");
 
         while (bandera){
 
@@ -29,6 +29,7 @@ public class App { // Probando
             switch (opcion){
                 case "1" -> gestorBanco.mostrarInventario();
                 case "2" -> ingresarDatos(gestorBanco);
+                case "3" -> System.out.println("Pendiente");
                 case "4" -> mostrarListaDonantes(gestorBanco);
                 case "5" -> mostrarListaMedicos(gestorBanco);
                 case "0" -> {
@@ -46,9 +47,9 @@ public class App { // Probando
         System.out.println("1. Mostrar inventario actual de bolsas de sangre");
         System.out.println("2. Registrar donacion");
         System.out.println("3. Asignar bolsas a receptor (Validando compatibilidad y stock)");
-        System.out.println("4. Ver lista de donantes");
-        System.out.println("5. Ver lista de personal medico");
-        System.out.println("6. Ver historial de donaciones");
+        System.out.println("4. Mostrar lista de donantes");
+        System.out.println("5. Mostrar lista de personal medico");
+        System.out.println("6. Mostrar historial de donaciones");
         System.out.println("0. Guardar y salir");
     }
 
@@ -56,6 +57,11 @@ public class App { // Probando
 
         // Carga el inventario del archivo txt
         gestorBanco.cargarInventario();
+
+        // Donantes validos predefinidos al iniciar el programa
+        gestorBanco.agregarDonante(new Donante("D-1","Alan Macias",TipoSangre.B_POSITIVO.getTipoSangre(), LocalDate.parse("2025-12-03"),13.7));
+        gestorBanco.agregarDonante(new Donante("D-2","Ramiro Perez",TipoSangre.O_POSITIVO.getTipoSangre(), LocalDate.parse("2024-05-23"),14.1));
+        gestorBanco.agregarDonante(new Donante("D-3","Lucia Gomez",TipoSangre.O_NEGATIVO.getTipoSangre(), LocalDate.parse("2026-01-10"),12.8));
 
         // Personal medico predefinido al iniciar el programa
         gestorBanco.agregarPersonalMedico(new PersonalMedico("PM-1", "Alonso Hernandez", TipoSangre.B_POSITIVO.getTipoSangre(), "88673441", "Hematologo"));

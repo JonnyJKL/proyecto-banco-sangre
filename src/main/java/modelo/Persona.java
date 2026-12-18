@@ -38,10 +38,10 @@ public abstract class Persona {
 
     @Override
     public String toString() {
-        return "modelo.Persona{" +
-                "id='" + id + '\'' +
-                ", nombre='" + nombre + '\'' +
-                ", tipoSangre='" + tipoSangre + '\'' +
+        return "Persona{ " +
+                "\n\tid ='" + id + '\'' +
+                ",\n\tnombre ='" + nombre + '\'' +
+                ",\n\ttipo de sangre ='" + tipoSangre + '\'' +
                 '}';
     }
 }

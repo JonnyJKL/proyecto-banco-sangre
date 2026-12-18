@@ -85,9 +85,9 @@ public class Donante extends Persona implements Donable {
 
     @Override
     public String toString() {
-        return super.toString() + "Donante{" +
-                "ultimaDonacion=" + ultimaDonacion +
-                ", hemoglobina=" + hemoglobina +
+        return "\nDonante{" + super.toString() +
+                "\n\tfecha de ultima Donacion = " + ultimaDonacion +
+                ",\n\themoglobina = " + hemoglobina + " g/dL" +
                 '}';
     }
 }
