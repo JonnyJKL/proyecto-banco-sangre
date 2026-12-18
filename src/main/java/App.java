@@ -28,10 +28,14 @@ public class App { // Probando
 
             switch (opcion){
                 case "1" -> gestorBanco.mostrarInventario();
-                case "2" -> ingresarDatos(gestorBanco);
-                case "3" -> System.out.println("Pendiente");
+                case "2" -> {
+                    //ingresarDatos(gestorBanco);
+                    registrarDonacion(gestorBanco, teclado);
+                }
+                case "3" -> System.out.println("Pendiente asignar bolsas a receptor");
                 case "4" -> mostrarListaDonantes(gestorBanco);
                 case "5" -> mostrarListaMedicos(gestorBanco);
+                case "6" -> System.out.println("Pendiente mostrar historial de donaciones");
                 case "0" -> {
                     System.out.println("*Has salido del programa.*");
                     //gestorBanco.guardarHistorialDonacion();
@@ -69,11 +73,43 @@ public class App { // Probando
         gestorBanco.agregarPersonalMedico(new PersonalMedico("PM-3", "Rodrigo Luna", TipoSangre.O_NEGATIVO.getTipoSangre(), "47193726", "Hematologo"));
     }
 
+    public static void registrarDonacion(GestorBanco gestorBanco, Scanner teclado){
+
+        String opcion;
+
+        System.out.println("\n*** Bienvenido al registro ***");
+        System.out.println("1. Registrar CON id previo");
+        System.out.println("2. Registrar SIN id previo");
+        System.out.println("Elija una opcion: ");
+        opcion = teclado.nextLine();
+
+        switch (opcion){
+            case "1" -> {
+                String idIngresado;
+                System.out.println("Ingrese el id: ");
+                idIngresado = teclado.nextLine();
+
+                // getDonantes retorna la lista a iterar
+                for (Donante donanteAbuscar : gestorBanco.getDonantes()){
+
+                    if (idIngresado.equals(donanteAbuscar.getId())){
+                        System.out.println(donanteAbuscar);
+                        donanteAbuscar.registrarDonacion(gestorBanco.ESTANDAR_DE_ML_POR_BOLSA);
+                    }
+                }
+                //System.out.println(.contains());
+            }
+            case "2" -> ingresarDatos(gestorBanco);
+            default -> System.out.println("Opcion no valida...");
+        }
+
+    }
+
     public static void ingresarDatos(GestorBanco gestorBanco){
 
         System.out.println();
         System.out.println("*REGISTRO DE UN DONANTE*");
-        System.out.println("AVISO: Por defecto cada donante puede donar 450ml equivalente a una bolsa de sangre.");
+        System.out.println("AVISO: Por defecto cada donante puede donar 450ml (equivalente a una bolsa de sangre).");
 
         Scanner teclado = new Scanner(System.in);
         String id;

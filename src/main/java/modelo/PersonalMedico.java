@@ -29,9 +29,9 @@ public class PersonalMedico extends Persona {
 
     @Override
     public String toString() {
-        return super.toString() + "PersonalMedico{" +
-                "matriculaProfesional='" + matriculaProfesional + '\'' +
-                ", especialidad='" + especialidad + '\'' +
+        return "\nPersonalMedico{" + super.toString() +
+                "\n\tmatriculaProfesional ='" + matriculaProfesional + '\'' +
+                "\n\tespecialidad ='" + especialidad + '\'' +
                 '}';
     }
 }
