@@ -7,7 +7,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.Scanner;
 
-public class App {
+public class App { // Probando
     public static void main(String[] args) {
 
         // Main Final con pruebas formales pendientes
